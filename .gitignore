@@ -1,0 +1,6 @@
+node_modules/
+.env
+server/conversations/*.json
+!server/conversations/.gitkeep
+.DS_Store
+*.log

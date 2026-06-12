@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <main id="panel">
+
+    <!-- Top bar -->
+    <div id="bar">
+      <span id="bar-title">🎨 AI 教练</span>
+      <select id="model-picker" class="pill-select">
+        <option value="deepseek-v4-pro">DeepSeek V4 Pro</option>
+      </select>
+      <button id="btn-new" class="icon-btn" title="新对话">＋</button>
+      <button id="btn-history" class="icon-btn" title="对话记录">☰</button>
+      <button id="btn-settings" class="icon-btn" title="设置">⚙</button>
+    </div>
+
+    <!-- Screenshot attachment -->
+    <div id="attach-bar" class="hidden">
+      <img id="attach-img"/>
+      <span id="attach-label"></span>
+      <button id="btn-remove-attach" class="icon-btn">✕</button>
+    </div>
+
+    <!-- Status bar -->
+    <div id="ctx-bar">
+      <span id="ctx-text" class="dim small"></span>
+      <span id="ctx-dot" class="dot"></span>
+    </div>
+
+    <!-- Chat -->
+    <div id="chat">
+      <div id="msg-list"></div>
+      <div id="empty">
+        <div class="empty-icon">💬</div>
+        <div class="empty-title">AI 编辑教练</div>
+        <div class="dim small">向我提问 Photoshop 操作，获取分步指引</div>
+        <div id="quick-chips"></div>
+      </div>
+      <div id="typing" class="hidden">
+        <span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>
+        AI 思考中…
+      </div>
+    </div>
+
+    <!-- Input -->
+    <div id="input-zone">
+      <div id="input-row">
+        <button id="btn-capture" class="tool-btn" title="截图作参考">🖼</button>
+        <textarea id="ta" rows="1" placeholder="输入修图问题…  Enter 发送  Shift+Enter 换行" maxlength="10000"></textarea>
+        <button id="btn-send" class="send-btn" disabled>➤</button>
+      </div>
+      <div id="input-meta">
+        <label class="ctx-toggle"><input type="checkbox" id="chk-context" checked/> 附带文档信息</label>
+        <span id="char-n" class="dim">0/10000</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- History drawer -->
+  <div id="drawer" class="hidden">
+    <div class="drawer-head">
+      <span>对话记录</span>
+      <button id="btn-close-drawer" class="icon-btn">✕</button>
+    </div>
+    <div id="conv-list" class="drawer-body"></div>
+  </div>
+
+  <!-- Settings overlay -->
+  <div id="settings-bg" class="hidden">
+    <div class="overlay-box">
+      <div class="overlay-head">
+        <span>⚙ 设置</span>
+        <button id="btn-close-settings" class="icon-btn">✕</button>
+      </div>
+      <div class="overlay-scroll">
+        <div class="fg">
+          <label class="fg-label">Bridge Server URL</label>
+          <input type="text" id="set-server" class="fg-input" value="http://127.0.0.1:31888"/>
+        </div>
+        <div class="fg">
+          <label class="fg-label">默认模型</label>
+          <select id="set-model" class="fg-input"></select>
+        </div>
+        <details class="fg">
+          <summary class="fg-label">API Keys (可选)</summary>
+          <div id="api-key-grid"></div>
+        </details>
+      </div>
+      <div class="overlay-btns">
+        <button id="btn-save-settings" class="btn-pri">保存</button>
+        <button id="btn-cancel-settings" class="btn-sec">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Context menu -->
+  <div id="cmenu" class="hidden">
+    <button data-a="rename">✏ 重命名</button>
+    <button data-a="export">📥 导出 Markdown</button>
+    <button data-a="delete" class="danger">🗑 删除</button>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="bridge-client.js"></script>
+  <script src="ps-context.js"></script>
+  <script src="chat-ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
